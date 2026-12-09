@@ -1,0 +1,81 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Учебник интегратора умного дома</title><style>
+:root{--bg:#f4f1e9;--paper:#fffdf6;--panel:#f8f5ec;--border:#d9d2c0;--fg:#22272e;--dim:#67707b;--acc:#0b62a8;--ok:#2c7a39;--warn:#8a6d1a;--code:#1b2430}
+html[data-theme=dark]{--bg:#0c0f13;--paper:#12161c;--panel:#171d26;--border:#2a3542;--fg:#dfe7ef;--dim:#8b9cad;--acc:#6cb2ff;--ok:#63b36c;--warn:#d2a03e;--code:#0d1117}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.75 Georgia,'Times New Roman',serif}
+.sans,#th{font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--acc);width:0;z-index:9}
+#th{position:fixed;top:10px;right:14px;z-index:10;border:1px solid var(--border);background:var(--paper);color:var(--fg);border-radius:20px;padding:5px 12px;cursor:pointer;font-size:13px}
+.layout{display:grid;grid-template-columns:280px minmax(0,780px) 1fr;max-width:1280px;margin:0 auto}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 14px;border-right:1px solid var(--border)}
+aside .brand{font-weight:700;font-size:15px}
+aside .sub{color:var(--dim);font-size:12px;margin-bottom:16px}
+aside a.toc{display:block;color:var(--dim);text-decoration:none;font-size:13.5px;padding:4px 8px;border-radius:6px;border-left:2px solid transparent}
+aside a.toc:hover{color:var(--fg);background:var(--panel)}
+aside a.toc.act{color:var(--acc);border-left-color:var(--acc)}
+aside a.toc.done{color:var(--ok)}
+aside .grp{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:14px 0 4px 8px;opacity:.8}
+main{padding:30px 36px 60px}
+h1{font-size:26px;line-height:1.3;margin:0 0 4px}
+h2{font-size:21px;margin:0 0 6px}
+.secnum{color:var(--acc);margin-right:8px}
+section.book{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:26px 32px;margin-bottom:26px}
+.bookintro{color:var(--dim);font-size:14.5px}
+.hublink{font-size:13.5px}
+article.sec{border-top:1px solid var(--border);padding:26px 0 8px}
+article.sec h2{margin-top:0}
+.lead{font-style:italic;color:#5a6675;margin:8px 0 14px}
+html[data-theme=dark] .lead{color:#a9bccf}
+h3{font-family:-apple-system,'Segoe UI',sans-serif;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:18px 0 8px}
+a.gl{color:var(--acc);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.src{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:8px 0}
+.src a{color:var(--acc);font-weight:600;text-decoration:none}
+.howto{color:var(--dim);font-size:13.5px;margin-top:4px}
+ol.steps{padding-left:22px}ol.steps li{margin:10px 0}
+.act{font-size:15.5px}.sign{color:var(--ok);font-size:13.5px;margin-top:2px}
+.ex{border-left:3px solid var(--warn);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0}
+.ex-t{font-weight:700;font-size:14px;margin-bottom:4px;font-family:-apple-system,sans-serif;color:var(--warn)}
+pre{background:var(--code);color:#e6edf3;border-radius:8px;padding:12px;overflow-x:auto;font-size:13px;font-family:ui-monospace,Consolas,monospace}
+figure.dg{margin:14px 0;background:#0d1117;border:1px solid var(--border);border-radius:10px;padding:12px}
+.dg-t{color:#9db1c5;font-size:13px;font-family:-apple-system,sans-serif;margin-bottom:6px}
+figure.dg svg{width:100%;height:auto}
+.quiz{border:1px dashed var(--border);border-radius:10px;padding:12px 16px;margin:12px 0;background:var(--panel);font-family:-apple-system,sans-serif}
+.quiz .q{font-weight:600;margin-bottom:8px}.opt{display:block;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:14.5px}
+.opt:hover{background:var(--bg)}button.check{margin-top:8px;background:var(--acc);border:0;color:#fff;font-weight:600;padding:6px 14px;border-radius:6px;cursor:pointer}
+.verdict{margin-top:8px;font-size:14px}.v-ok{color:var(--ok)}.v-no{color:#c0392b}
+.wrap-up{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:16px 0 6px;padding:12px 14px;background:var(--panel);border-radius:10px;font-family:-apple-system,sans-serif;font-size:13.5px}
+.pkg{color:var(--warn)}.next{color:var(--dim);flex:1}
+.done-btn{background:transparent;border:1px solid var(--ok);color:var(--ok);padding:5px 12px;border-radius:16px;cursor:pointer;font-size:13px}
+.done-btn.is{background:var(--ok);color:#fff}
+.card{display:block;background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:10px 0;text-decoration:none;color:var(--fg)}
+.card .meta{color:var(--dim);font-size:12.5px;font-family:-apple-system,sans-serif}
+.card.soon{opacity:.6}
+.badge{display:inline-block;border:1px solid var(--dim);border-radius:12px;padding:1px 10px;font-size:11.5px;color:var(--dim);font-family:-apple-system,sans-serif}
+.badge.ok{border-color:var(--ok);color:var(--ok)}
+footer{color:var(--dim);font-size:12.5px;font-family:-apple-system,sans-serif;margin-top:30px;border-top:1px solid var(--border);padding-top:14px}
+@media (max-width:960px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border)}main{padding:18px 16px 40px}}
+</style></head><body><div id="bar"></div><button id="th" class="sans"></button><div class="layout"><aside class="sans"><div class="brand">Учебник интегратора умного дома</div><div class="sub">2026-12-09 · офлайн с телефона · темы</div><a class="toc" href="index.html">Титул и оглавление</a><a class="toc" href="equipment.html">Справочник оборудования</a><div class="grp">Книга I · Проводной контур: RS-485 и Modbus</div><a class="toc" href="book1.html#s1">§1 Физика линии: два провода, которые боятся звезды</a><a class="toc" href="book1.html#n1">§2 Биты, байты, слова: из чего сделаны числа</a><a class="toc" href="book1.html#n2">§3 Анатомия сообщения: ADU и PDU</a><a class="toc" href="book1.html#n3">§4 Два почерка: Modbus RTU и Modbus ASCII</a><a class="toc" href="book1.html#n4">§5 Мастер и раб; клиент и сервер: раскладываем по полкам</a><a class="toc" href="book1.html#s2">§6 Modbus: регистры, функции, чужая документация</a><a class="toc" href="book1.html#s3">§7 Практика без железа: виртуальный прибор</a><a class="toc" href="book1.html#s4">§8 Home Assistant как мастер линии</a><a class="toc" href="book1.html#s5">§9 Wiren Board: свои модули и чужие приборы</a><a class="toc" href="book1.html#s6">§10 Диагностика: алфавит симптомов и порядок слоёв</a><div class="grp">Книга II · Радиоконтур: Zigbee2MQTT без гарантийных выездов (очередь)</div><div class="grp">Книга III · Сеть объекта: VLAN, доступ, бэкап (очередь)</div><div class="grp">Книга IV · Щит: ПУЭ-минимум, DIN-сборка, приёмка (очередь)</div></aside><main><h1>Учебник интегратора умного дома</h1><p class="bookintro">Филипп Никитаев · Home Assistant + Wiren Board · рынок РФ</p>
+<h3>Как устроен учебник</h3><p>Учебник не пересказывает документацию — он прокладывает по ней маршрут и заканчивает руками. Каждый параграф устроен одинаково: зачем (связка с предыдущим) → что читать в источнике (как читать страницу) → что делать на стенде (признак успеха) → разбор примера → проверка → чем это оплачивается. Названия приборов в тексте — ссылки на страницы вики Wiren Board. Читать сверху вниз, не перепрыгивая.</p><p class="bookintro">Правило времени: источник, читаемый дольше 20 минут, не может быть «домашним чтением» между делом — всё такое содержание переезжает в учебник своими словами (как §2–§5 Книги I: биты, ADU/PDU, RTU/ASCII, роли). Вики остаётся эталоном для сверки цифр, а не полынужным курсом на вечер.</p>
+<h3>Книги</h3><a class="card" href="book1.html"><h2 style="font-size:17px;margin:0 0 4px">Книга I. Проводной контур: RS-485 и Modbus</h2><div class="meta">M1–M2</div><p style="font-size:14px;color:var(--dim);margin:8px 0">Проводная шина — то, за что платят 4 200 ₽/ч: у Modbus в Home Assistant нет визуальной настройки, только YAML и даташиты. Железо маршрута: WB-USB485 (заказан), WB-M1W2, WB-MCM8, DS18B20. Курс Stepik идёт параллельно как теория с тестами; вики WB — первоисточник по оборудованию.</p><span class="badge ok">10 параграфов</span></a><div class="card soon"><h2 style="font-size:17px;margin:0 0 4px">Книга II. Радиоконтур: Zigbee2MQTT без гарантийных выездов</h2><div class="meta">M1–M2</div><p style="font-size:14px;color:var(--dim);margin:8px 0">План: mesh/координатор/роутер/сонгла, правило 404, Tuya-клоны и manufacturerName, журнал отвалов нод. Первоисточники: zigbee2mqtt.io, sonoff.ru, наши замеры цен из каталога.</p><span class="badge">очередь</span></div><div class="card soon"><h2 style="font-size:17px;margin:0 0 4px">Книга III. Сеть объекта: VLAN, доступ, бэкап</h2><div class="meta">M1, M10</div><p style="font-size:14px;color:var(--dim);margin:8px 0">Подсети/DHCP/NAT в живом применении (Олиферы параллельно), IoT-VLAN на Flint 2, туннельный доступ, восстановление ≤1 ч по секундомеру.</p><span class="badge">очередь</span></div><div class="card soon"><h2 style="font-size:17px;margin:0 0 4px">Книга IV. Щит: ПУЭ-минимум, DIN-сборка, приёмка</h2><div class="meta">M2</div><p style="font-size:14px;color:var(--dim);margin:8px 0">Расчёт сечений и УЗО, сборка партией Б, маркировка/прозвонка, исполнительная; самомерка нормочаса.</p><span class="badge">очередь</span></div></main><div></div></div><footer>Сборка: node tools/build-site.js · бизнес-файлы репозитория на сайт не попадают</footer><script>
+(function(){const t=localStorage.getItem('theme')||'light';document.documentElement.dataset.theme=t;})();
+function themeBtn(){const b=document.getElementById('th');const paint=()=>{const t=document.documentElement.dataset.theme;
+  b.textContent=t==='dark'?'☀ светлая тема':'🌙 тёмная тема';};
+  b.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=t;localStorage.setItem('theme',t);paint();};paint();}
+themeBtn();
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight))+'%';
+  let cur=null;document.querySelectorAll('article.sec').forEach(a=>{if(a.getBoundingClientRect().top<120)cur=a.id});
+  document.querySelectorAll('aside a.toc').forEach(a=>a.classList.toggle('act',a.hash.slice(1)===cur));},{passive:true});
+function quizzes(){document.querySelectorAll('.quiz').forEach(qz=>{const c=+qz.dataset.c,v=qz.querySelector('.verdict');
+  qz.querySelector('.check').onclick=()=>{const sel=qz.querySelector('input:checked');
+    if(!sel){v.textContent='Выбери вариант';v.className='verdict v-no';return;}
+    const ok=+sel.value===c;v.textContent=(ok?'Верно. ':'Не тот вариант. Правильный: ')+qz.querySelectorAll('.opt')[c].textContent.trim();
+    v.className='verdict '+(ok?'v-ok':'v-no');};});}
+function marks(){const key='book:'+(location.pathname.split('/').pop());const done=JSON.parse(localStorage.getItem(key+':done')||'[]');
+  const paint=()=>{done.forEach(id=>{document.getElementById(id)?.querySelectorAll('.done-btn').forEach(b=>b.classList.add('is'));
+    document.querySelector('aside a.toc[href$="#'+id+'"]')?.classList.add('done');});};
+  document.addEventListener('click',e=>{if(e.target.classList.contains('done-btn')){const id=e.target.dataset.sec;
+    if(!done.includes(id))done.push(id);localStorage.setItem(key+':done',JSON.stringify(done));paint();}});paint();}
+quizzes();marks();
+</script></body></html>
